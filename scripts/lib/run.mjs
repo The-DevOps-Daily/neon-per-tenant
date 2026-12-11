@@ -34,7 +34,8 @@ export function resultsFile(name) {
   // A run that dies leaves a record saying so, instead of a short file that looks complete.
   let closed = false;
   let lastError = null;
-  process.on("uncaughtExceptionMonitor", (e) => (lastError = String(e?.stack ?? e).slice(0, 2000)));
+  // Local paths are cut from the stack, so a result file does not carry the machine's layout.
+  process.on("uncaughtExceptionMonitor", (e) => (lastError = String(e?.stack ?? e).replaceAll(process.cwd(), ".").slice(0, 2000)));
   process.on("exit", (code) => {
     if (!closed) write({ type: "error", exitCode: code, error: lastError });
   });
