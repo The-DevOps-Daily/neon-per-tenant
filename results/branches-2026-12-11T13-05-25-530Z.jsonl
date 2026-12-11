@@ -1,0 +1,1 @@
+{"type":"config","n":50,"region":"aws-eu-central-1","compute":{"autoscaling_limit_min_cu":0.25,"autoscaling_limit_max_cu":1,"suspend_timeout_seconds":300},"stamp":"3f54c9daaa05","commit":"5397f2b","node":"v24.24.0","at":"2026-12-11T13:05:25.554Z"}

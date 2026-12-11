@@ -31,9 +31,16 @@ sum("branch: first query after scale to zero (connect + query)", bc.map((r) => r
 sum("  of which connect", bc.map((r) => r.cold.connectMs));
 sum("branch: same, warm compute, new connection", bc.flatMap((r) => r.warm.map((w) => w.totalMs)));
 
-for (const r of of("run")) {
+for (const r of [...of("run"), ...of("rerun")]) {
   const ok = r.results.filter((x) => x.ok && x.applied);
-  console.log(`migrate ${r.start} c=${r.concurrency} #${r.r}: wall ${(r.wallMs / 1000).toFixed(1)} s, applied ${ok.length}/${r.results.length}, per tenant median ${med(ok.map((x) => x.ms)).toFixed(0)} ms max ${Math.max(...ok.map((x) => x.ms)).toFixed(0)}, versions ${JSON.stringify(r.versionsAfter)}`);
+  const failed = r.results.filter((x) => !x.ok);
+  const label = r.type === "rerun" ? "re-run" : `${r.label} #${r.r}`;
+  console.log(
+    `migrate ${label}: wall ${(r.wallMs / 1000).toFixed(1)} s, applied ${ok.length}/${r.results.length}, failed ${failed.length}` +
+      (ok.length ? `, per tenant median ${med(ok.map((x) => x.ms)).toFixed(0)} ms (connect ${med(ok.map((x) => x.connectMs)).toFixed(0)}), max ${Math.max(...ok.map((x) => x.ms)).toFixed(0)}` : "") +
+      `, versions after ${JSON.stringify(r.versionsAfter)}` +
+      (failed.length ? `\n  first error: ${failed[0].error}` : ""),
+  );
 }
 for (const phase of ["quiet", "load on A", "load on B"]) {
   const s = of("phase").filter((r) => r.phase === phase);

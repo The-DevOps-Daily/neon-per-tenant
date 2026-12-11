@@ -52,3 +52,13 @@ export async function suspend(api, projectId, endpointId) {
     await sleep(1000);
   }
 }
+
+// Ask Neon to suspend a compute and return without waiting. A suspending compute no
+// longer counts toward the project's limit of concurrently active computes.
+export async function suspendNoWait(api, projectId, endpointId) {
+  try {
+    await api("POST", `/projects/${projectId}/endpoints/${endpointId}/suspend`);
+  } catch (e) {
+    if (!/not.*active|idle|suspend/i.test(e.message)) throw e;
+  }
+}
