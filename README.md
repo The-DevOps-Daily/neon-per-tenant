@@ -40,10 +40,10 @@ Node.js 20.19 or newer, and a Neon organization on a paid plan. Keys are read
 from `.secrets.env`, never from the command line. Connection strings are kept
 in `.state/` (gitignored) and never written to `results/`. Each result line
 carries a hash of the code and SQL files that produced it (`stamp`) and the
-commit. Before publishing we rewrote the history once to cut a local path from
-an error record, so some `commit` values in `results/` are the old hashes:
-`5397f2b` is now `e58d9c4`, `e938298` is `c05835a`, `aa92657` is `2a59d1f`, and
-`20a1a7f` is `db58ab0`.
+commit. Before publishing we rewrote the history to cut local paths from two
+error records, so the `commit` values in `results/` are the old hashes:
+`bbf2462` is now `365d876`, `ef8b588` is `ae044c1`, `5397f2b` is `e8cd605`,
+`e938298` is `cc7279f`, `aa92657` is `bfb3b68`, and `20a1a7f` is `4014935`.
 
 ## The migration runner
 
