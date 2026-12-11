@@ -1,0 +1,21 @@
+{
+  "name": "neon-per-tenant",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "create": "node scripts/01-create.mjs",
+    "cold": "node scripts/02-cold.mjs",
+    "migrate": "node scripts/03-migrate.mjs",
+    "noisy": "node scripts/04-noisy.mjs",
+    "delete": "node scripts/05-delete-recover.mjs",
+    "report": "node scripts/06-report.mjs",
+    "costs": "node scripts/costs.mjs",
+    "cleanup": "node scripts/99-cleanup.mjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}
